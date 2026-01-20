@@ -1,27 +1,71 @@
-# HTTP Log Analyzer 🛡️
+# HTTP Log Analyzer
 
-This project provides automated security analysis of web server logs. It is designed to identify suspicious activities such as Brute Force attacks and automated bot patterns.
+A security-focused data analysis project that simulates real-world Security Data Analyst workflows by detecting suspicious behavior patterns in web server logs.
 
-## Key Features
-- **Brute Force Detection:** Automatically identifies IP addresses with more than 3 failed login attempts (HTTP 401).
-- **Behavioral Analysis:** Tracks request frequency and attack duration using time-windowing.
-- **Bot Detection:** Filters and flags suspicious User-Agents (e.g., curl, python, nmap).
-- **Incident Overview:** Provides a clean summary of total requests and traffic distribution per IP.
+---
+
+## Project Goal
+
+The goal of this project is to **identify potential security incidents** by analyzing HTTP access logs and correlating events over time to detect abnormal behavior such as brute-force attacks and automated scanning activity.
+
+---
+
+## 🔍 What This Project Detects
+
+### Brute Force & Credential Abuse
+
+* Identifies IP addresses with repeated failed authentication attempts (HTTP 401)
+* Correlates failures by **IP, time window, and frequency**
+* Flags suspicious sources exceeding defined thresholds
+
+### Behavioral & Time-Based Analysis
+
+* Measures attack duration (first vs last attempt)
+* Detects high-frequency request patterns
+* Differentiates between user error and automated attacks
+
+### Bot & Automation Detection
+
+* Analyzes User-Agent strings
+* Flags common automated tools (curl, python, scanners)
+
+---
+
+## Analytical Workflow
+
+1. Ingest raw HTTP log data
+2. Normalize timestamps and fields
+3. Identify suspicious patterns (failed logins, request bursts)
+4. Correlate events over time
+5. Assess potential impact
+6. Produce a security-oriented summary
+
+---
 
 ## Tech Stack
-- **Python 3.x**
-- **Pandas:** Used for high-performance data manipulation and security analytics.
-- **Matplotlib:** (In progress) For generating visual security reports and trend charts.
 
-## Setup and Usage
+* **Python 3**
+* **Pandas** – data aggregation, correlation, time-series analysis
+* **Matplotlib** *(planned)* – visual attack timelines and reports
 
-1. **Install dependencies:**
-   ```bash
-   pip install pandas
+---
 
+## Usage
 
-2. **Prepare data:** Place your http_logs.csv file in the project root directory.
+```bash
+pip install pandas
+python analyzer_http_logs.py
+```
 
-3. **Run the analyzer:**
-    ```bash
-    python analyzer.py
+Place `http_logs.csv` in the project root directory before execution.
+
+---
+
+## Future Improvements
+
+* Visualization of attack timelines
+* Integration with SIEM-like datasets
+* Alert severity scoring
+* Export to incident reports
+
+---
